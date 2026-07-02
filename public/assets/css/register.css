@@ -1,0 +1,361 @@
+:root {
+--indigo: #3730d4;
+--indigo-dark: #2d27b8;
+--indigo-text: #2825a8;
+--muted: #94a3b8;
+--border: #dde1ea;
+--input-bg: #f7f8fc;
+--white: #ffffff;
+--text: #1e293b;
+--sub: #64748b;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+background:
+radial-gradient(ellipse at 8% 12%, rgba(180, 170, 255, .32) 0%, transparent 52%),
+radial-gradient(ellipse at 92% 88%, rgba(160, 240, 210, .30) 0%, transparent 52%),
+radial-gradient(ellipse at 85% 8%, rgba(200, 195, 255, .18) 0%, transparent 40%),
+#eef0f8;
+padding: 48px 16px;
+}
+
+/* ── Wrapper ─────────────────────────────── */
+.register-wrap {
+width: 100%;
+max-width: 420px;
+display: flex;
+flex-direction: column;
+align-items: center;
+animation: fadeUp .5s ease both;
+}
+
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(24px);
+}
+
+to {
+opacity: 1;
+transform: none;
+}
+}
+
+/* ── Brand ───────────────────────────────── */
+.brand {
+text-align: center;
+margin-bottom: 28px;
+}
+
+.brand-box {
+width: 62px;
+height: 62px;
+background: var(--indigo);
+border-radius: 14px;
+margin: 0 auto 16px;
+position: relative;
+box-shadow: 0 8px 24px rgba(55, 48, 212, .30);
+}
+
+/* Inner highlight */
+.brand-box::after {
+content: '';
+position: absolute;
+top: 8px;
+left: 8px;
+width: 22px;
+height: 22px;
+background: rgba(255, 255, 255, .22);
+border-radius: 6px;
+}
+
+.brand h1 {
+font-size: 1.9rem;
+font-weight: 800;
+color: var(--indigo-text);
+letter-spacing: -.5px;
+margin-bottom: 6px;
+}
+
+.brand p {
+font-size: .88rem;
+color: var(--sub);
+}
+
+/* ── Card ────────────────────────────────── */
+.register-card {
+background: rgba(255, 255, 255, .85);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border-radius: 24px;
+padding: 32px 32px 28px;
+width: 100%;
+box-shadow:
+0 2px 4px rgba(0, 0, 0, .04),
+0 8px 32px rgba(55, 48, 212, .07);
+}
+
+/* ── Field ───────────────────────────────── */
+.field-label {
+font-size: .82rem;
+font-weight: 600;
+color: var(--text);
+margin-bottom: 8px;
+display: block;
+}
+
+.input-group-custom {
+display: flex;
+align-items: center;
+background: var(--input-bg);
+border: 1.5px solid var(--border);
+border-radius: 12px;
+padding: 0 16px;
+height: 50px;
+transition: border-color .2s, box-shadow .2s, background .2s;
+margin-bottom: 18px;
+}
+
+.input-group-custom:focus-within {
+border-color: var(--indigo);
+box-shadow: 0 0 0 3px rgba(55, 48, 212, .11);
+background: white;
+}
+
+.input-group-custom.is-error {
+border-color: #ef4444;
+box-shadow: 0 0 0 3px rgba(239, 68, 68, .10);
+}
+
+.inp-icon {
+color: var(--muted);
+font-size: 1rem;
+flex-shrink: 0;
+margin-right: 10px;
+}
+
+.input-group-custom input {
+flex: 1;
+border: none;
+background: transparent;
+outline: none;
+font-family: 'Inter', sans-serif;
+font-size: .9rem;
+color: var(--text);
+}
+
+.input-group-custom input::placeholder {
+color: var(--muted);
+}
+
+.toggle-pass {
+background: none;
+border: none;
+padding: 0;
+color: var(--muted);
+font-size: 1rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+flex-shrink: 0;
+transition: color .15s;
+}
+
+.toggle-pass:hover {
+color: var(--indigo);
+}
+
+/* Field error text */
+.field-error {
+font-size: .75rem;
+color: #ef4444;
+margin-top: -14px;
+margin-bottom: 14px;
+display: none;
+padding-left: 4px;
+}
+
+.field-error.show {
+display: block;
+}
+
+/* ── Password strength ───────────────────── */
+.strength-wrap {
+margin-top: -14px;
+margin-bottom: 14px;
+}
+
+.strength-bars {
+display: flex;
+gap: 5px;
+margin-bottom: 4px;
+}
+
+.strength-bar {
+flex: 1;
+height: 4px;
+border-radius: 4px;
+background: var(--border);
+transition: background .3s;
+}
+
+.strength-bar.weak {
+background: #ef4444;
+}
+
+.strength-bar.fair {
+background: #f59e0b;
+}
+
+.strength-bar.good {
+background: #3b82f6;
+}
+
+.strength-bar.strong {
+background: #22c55e;
+}
+
+.strength-label {
+font-size: .72rem;
+color: var(--muted);
+font-weight: 500;
+}
+
+/* ── Buttons ─────────────────────────────── */
+.btn-register {
+width: 100%;
+background: var(--indigo);
+color: white;
+border: none;
+border-radius: 50px;
+height: 52px;
+font-size: .97rem;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+cursor: pointer;
+box-shadow: 0 4px 20px rgba(55, 48, 212, .28);
+transition: background .2s, transform .15s, box-shadow .2s;
+margin-bottom: 0;
+}
+
+.btn-register:hover {
+background: var(--indigo-dark);
+transform: translateY(-2px);
+box-shadow: 0 6px 24px rgba(55, 48, 212, .36);
+}
+
+.btn-register:active {
+transform: none;
+}
+
+.btn-register:disabled {
+opacity: .65;
+cursor: not-allowed;
+transform: none;
+}
+
+/* ── Divider ─────────────────────────────── */
+.divider {
+display: flex;
+align-items: center;
+gap: 12px;
+margin: 20px 0;
+}
+
+.divider hr {
+flex: 1;
+border: none;
+border-top: 1.5px solid var(--border);
+margin: 0;
+}
+
+.divider span {
+font-size: .72rem;
+font-weight: 700;
+letter-spacing: .08em;
+color: var(--muted);
+}
+
+.btn-google {
+width: 100%;
+background: white;
+border: 1.5px solid var(--border);
+border-radius: 50px;
+height: 52px;
+font-size: .92rem;
+font-weight: 600;
+color: var(--text);
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+cursor: pointer;
+transition: border-color .2s, box-shadow .2s, transform .15s;
+}
+
+.btn-google:hover {
+border-color: #aaa;
+box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+transform: translateY(-1px);
+}
+
+.google-g {
+width: 20px;
+height: 20px;
+flex-shrink: 0;
+}
+
+/* ── Alert ───────────────────────────────── */
+.alert-box {
+display: none;
+align-items: center;
+gap: 8px;
+border-radius: 12px;
+padding: 10px 14px;
+font-size: .82rem;
+margin-bottom: 16px;
+}
+
+.alert-box.error {
+background: #fef2f2;
+border: 1px solid #fecaca;
+color: #dc2626;
+}
+
+.alert-box.show {
+display: flex;
+}
+
+/* ── Footer ──────────────────────────────── */
+.register-footer {
+text-align: center;
+margin-top: 22px;
+font-size: .88rem;
+color: var(--sub);
+}
+
+.register-footer a {
+color: var(--indigo-text);
+font-weight: 700;
+text-decoration: none;
+transition: color .15s;
+}
+
+.register-footer a:hover {
+color: var(--indigo-dark);
+text-decoration: underline;
+}

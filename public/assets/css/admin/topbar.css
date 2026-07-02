@@ -1,0 +1,42 @@
+/* Topbar */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.breadcrumb-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .82rem;
+  color: var(--muted);
+}
+.breadcrumb-row i { font-size: .85rem; }
+.breadcrumb-row span.current { color: var(--text); font-weight: 600; }
+
+.admin-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-avatar {
+  width: 30px; height: 30px;
+  background: var(--indigo);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.admin-pill span {
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--text);
+}

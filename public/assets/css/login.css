@@ -1,0 +1,303 @@
+        :root {
+        --indigo: #3730d4;
+        --indigo-dark: #2d27b8;
+        --indigo-text: #2825a8;
+        --muted: #94a3b8;
+        --border: #e2e8f0;
+        --input-bg: #f5f6fa;
+        --white: #ffffff;
+        --text: #1e293b;
+        --sub: #64748b;
+        }
+
+        * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        }
+
+        body {
+        font-family: 'Inter', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* Gradient background: lavender top-left → mint bottom-right */
+        background:
+        radial-gradient(ellipse at 10% 15%, rgba(180, 170, 255, .35) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 85%, rgba(160, 240, 210, .40) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 10%, rgba(200, 195, 255, .20) 0%, transparent 40%),
+        #eef0f8;
+        padding: 40px 16px;
+        }
+
+        /* ── Wrapper ───────────────────────────────────── */
+        .login-wrap {
+        width: 100%;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        animation: fadeSlideUp .5s ease both;
+        }
+
+        @keyframes fadeSlideUp {
+        from {
+        opacity: 0;
+        transform: translateY(24px);
+        }
+
+        to {
+        opacity: 1;
+        transform: none;
+        }
+        }
+
+        /* ── Brand ─────────────────────────────────────── */
+        .brand {
+        text-align: center;
+        margin-bottom: 28px;
+        }
+
+        .brand-icon {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        }
+
+        /* SVG stack icon */
+        .brand-icon svg {
+        width: 72px;
+        height: 72px;
+        }
+
+        .brand h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--indigo-text);
+        letter-spacing: -.5px;
+        }
+
+        /* ── Card ──────────────────────────────────────── */
+        .login-card {
+        background: rgba(255, 255, 255, .82);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-radius: 24px;
+        padding: 36px 36px 32px;
+        width: 100%;
+        box-shadow:
+        0 2px 4px rgba(0, 0, 0, .04),
+        0 8px 32px rgba(55, 48, 212, .08);
+        }
+
+        /* ── Labels ────────────────────────────────────── */
+        .field-label {
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+        display: block;
+        }
+
+        .field-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        }
+
+        .forgot-link {
+        font-size: .78rem;
+        font-weight: 600;
+        color: var(--indigo);
+        text-decoration: none;
+        transition: color .15s;
+        }
+
+        .forgot-link:hover {
+        color: var(--indigo-dark);
+        }
+
+        /* ── Input group ───────────────────────────────── */
+        .input-group-custom {
+        display: flex;
+        align-items: center;
+        background: var(--input-bg);
+        border: 1.5px solid var(--border);
+        border-radius: 50px;
+        padding: 0 18px;
+        height: 52px;
+        transition: border-color .2s, box-shadow .2s;
+        margin-bottom: 20px;
+        }
+
+        .input-group-custom:focus-within {
+        border-color: var(--indigo);
+        box-shadow: 0 0 0 3px rgba(55, 48, 212, .12);
+        background: white;
+        }
+
+        .input-group-custom .inp-icon {
+        color: var(--muted);
+        font-size: 1.1rem;
+        flex-shrink: 0;
+        margin-right: 10px;
+        }
+
+        .input-group-custom input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        outline: none;
+        font-family: 'Inter', sans-serif;
+        font-size: .92rem;
+        color: var(--text);
+        }
+
+        .input-group-custom input::placeholder {
+        color: var(--muted);
+        }
+
+        .toggle-pass {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--muted);
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        transition: color .15s;
+        flex-shrink: 0;
+        }
+
+        .toggle-pass:hover {
+        color: var(--indigo);
+        }
+
+        /* ── Login button ──────────────────────────────── */
+        .btn-login {
+        width: 100%;
+        background: var(--indigo);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        height: 52px;
+        font-size: .97rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: background .2s, transform .15s, box-shadow .2s;
+        box-shadow: 0 4px 20px rgba(55, 48, 212, .30);
+        margin-bottom: 0;
+        }
+
+        .btn-login:hover {
+        background: var(--indigo-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(55, 48, 212, .38);
+        }
+
+        .btn-login:active {
+        transform: translateY(0);
+        }
+
+        /* ── Divider ───────────────────────────────────── */
+        .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 22px 0;
+        }
+
+        .divider hr {
+        flex: 1;
+        border: none;
+        border-top: 1.5px solid var(--border);
+        margin: 0;
+        }
+
+        .divider span {
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        color: var(--muted);
+        white-space: nowrap;
+        }
+
+        /* ── Google button ─────────────────────────────── */
+        .btn-google {
+        width: 100%;
+        background: white;
+        border: 1.5px solid var(--border);
+        border-radius: 50px;
+        height: 52px;
+        font-size: .92rem;
+        font-weight: 600;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: border-color .2s, box-shadow .2s, transform .15s;
+        }
+
+        .btn-google:hover {
+        border-color: #aaa;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+        transform: translateY(-1px);
+        }
+
+        /* Google "G" SVG */
+        .google-g {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        }
+
+        /* ── Footer text ───────────────────────────────── */
+        .login-footer {
+        text-align: center;
+        margin-top: 24px;
+        font-size: .88rem;
+        color: var(--sub);
+        }
+
+        .login-footer a {
+        color: var(--indigo-text);
+        font-weight: 700;
+        text-decoration: none;
+        transition: color .15s;
+        }
+
+        .login-footer a:hover {
+        color: var(--indigo-dark);
+        text-decoration: underline;
+        }
+
+        /* ── Alert ─────────────────────────────────────── */
+        .alert-login {
+        display: none;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: .82rem;
+        color: #dc2626;
+        margin-bottom: 16px;
+        align-items: center;
+        gap: 8px;
+        }
+
+        .alert-login.show {
+        display: flex;
+        }

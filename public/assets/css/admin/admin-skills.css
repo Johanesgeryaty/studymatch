@@ -1,0 +1,79 @@
+/* ══ Skill icon (badge kotak rounded di kolom NAMA SKILL) ══ */
+.skill-icon {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.skill-icon i { font-size: .95rem; }
+
+.skill-row-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.skill-row-cell .skill-name {
+  font-weight: 600;
+  font-size: .88rem;
+  color: var(--text);
+}
+
+.td-desc {
+  font-size: .84rem;
+  color: var(--sub);
+}
+
+.table-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 24px;
+    border-top:1px solid #edf2f7;
+}
+
+.pagination-wrap{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.page-btn,
+.page-number{
+    width:38px;
+    height:38px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+    text-decoration:none;
+    color:#475569;
+    background:#fff;
+    transition:.25s;
+}
+
+.page-btn:hover,
+.page-number:hover{
+    background:#f8fafc;
+    border-color:#4f46e5;
+    color:#4f46e5;
+}
+
+.page-number.active{
+    background:#4f46e5;
+    color:#fff;
+    border-color:#4f46e5;
+}
+
+.page-btn.disabled{
+    opacity:.45;
+    pointer-events:none;
+}
+
+/* Warna varian badge skill (siklus 6 warna) */
+.sk-1 { background: #ede9fd; color: #7c3aed; }
+.sk-2 { background: #f3e8ff; color: #a855f7; }
+.sk-3 { background: #d1fae5; color: #10b981; }
+.sk-4 { background: #dcfce7; color: #16a34a; }
+.sk-5 { background: #ffedd5; color: #f59e0b; }
+.sk-6 { background: #fce7f3; color: #ec4899; }
